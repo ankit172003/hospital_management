@@ -1,6 +1,7 @@
 package com.codingshuttle.hospitalManagementSystem;
 
 import com.codingshuttle.hospitalManagementSystem.Repostiory.PatientRepository;
+import com.codingshuttle.hospitalManagementSystem.Service.PatientService;
 import com.codingshuttle.hospitalManagementSystem.dto.BloodGroupStats;
 import com.codingshuttle.hospitalManagementSystem.dto.CPatientInfo;
 import com.codingshuttle.hospitalManagementSystem.dto.IPatientInfo;
@@ -17,6 +18,9 @@ public class PatientServiceTest {
     @Autowired
     private PatientRepository patientRepository;
 
+    @Autowired
+    PatientService patientService;
+
     @Test
     void testPatient(){
         //List<Patient> patients = patientRepository.findAll();
@@ -26,8 +30,16 @@ public class PatientServiceTest {
 //            System.out.println(p);
 //        }
 
-        int rowsAffected = patientRepository.updatePatientNameWithId("Anuj", 1L);
-        System.out.println(rowsAffected);
-     }
+//        int rowsAffected = patientRepository.updatePatientNameWithId("Anuj", 1L);
+//        System.out.println(rowsAffected);
+
+//        patientService.testPatientTransactional();\
+
+
+        List<Patient> patientList = patientRepository.getAllPatientWithAppointments();
+        for(var p: patientList){
+            System.out.println(p);
+        }
+    }
 
 }
